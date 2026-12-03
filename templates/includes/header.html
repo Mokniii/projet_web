@@ -1,0 +1,15 @@
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="{% url 'home' %}">Cabinet Médical 3A27</a>
+        <nav class="main-nav">
+            <a href="{% url 'home' %}">Accueil</a>
+            <a href="{% url 'list_medecins' %}">Médecins</a>
+            <a href="{% url 'list_patients' %}">Patients</a>
+            <a href="{% url 'appointment_list' %}">Rendez-vous</a>
+            <a href="{% url 'rdv_by_status' 'en-attente' %}">En attente</a>
+            <a href="{% url 'rdv_by_status' 'confirme' %}">Confirmés</a>
+            <a href="{% url 'rdv_by_status' 'annule' %}">Annulés</a>
+            <a href="/admin/">Back-Office Admin</a>
+        </nav>
+    </div>
+</header>

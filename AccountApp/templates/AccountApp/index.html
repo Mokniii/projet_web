@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil — Cabinet Médical{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Gestion des Rendez-vous d'un Cabinet Médical</h1>
+    <p>Bienvenue sur le Front-Office de l'application (Parties IV &amp; V).</p>
+    <div class="grid-cards">
+        <div class="card">
+            <h3>Médecins ({{ doctors_count }})</h3>
+            <p>Consulter la liste des médecins, leurs spécialités et leur planning.</p>
+            <a class="btn btn-primary" href="{% url 'list_medecins' %}">Voir les médecins</a>
+        </div>
+        <div class="card">
+            <h3>Patients ({{ patients_count }})</h3>
+            <p>Sélectionner un patient pour consulter, prendre ou gérer ses rendez-vous.</p>
+            <a class="btn btn-primary" href="{% url 'list_patients' %}">Voir les patients</a>
+        </div>
+        <div class="card">
+            <h3>Rendez-vous ({{ appointments_count }})</h3>
+            <p>Consulter tous les rendez-vous ou filtrer par statut.</p>
+            <a class="btn btn-primary" href="{% url 'appointment_list' %}">Tous les rendez-vous</a>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Accès rapides</h2>
+    <div class="filter-links">
+        <a class="btn" href="{% url 'bonjour' '3A27' %}">Tester Bonjour 3A27</a>
+        <a class="btn" href="{% url 'rdv_by_status' 'en-attente' %}">RDV En attente</a>
+        <a class="btn" href="{% url 'rdv_by_status' 'confirme' %}">RDV Confirmés</a>
+        <a class="btn" href="{% url 'rdv_by_status' 'annule' %}">RDV Annulés</a>
+        <a class="btn" href="/admin/">Dashboard Admin</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des Rendez-vous{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Liste des Rendez-vous</h1>
+
+    <div class="filter-links">
+        <a class="btn btn-primary" href="{% url 'appointment_list' %}">Tous</a>
+        <a class="btn" href="{% url 'rdv_by_status' 'en-attente' %}">En attente</a>
+        <a class="btn" href="{% url 'rdv_by_status' 'confirme' %}">Confirmé</a>
+        <a class="btn" href="{% url 'rdv_by_status' 'annule' %}">Annulé</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Médecin</th>
+                <th>Patient</th>
+                <th>Durée</th>
+                <th>Statut</th>
+                <th>Détails</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rdv in appointments %}
+            <tr>
+                <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+                <td>Dr. {{ rdv.doctor.last_name }} {{ rdv.doctor.first_name }}</td>
+                <td>{{ rdv.patient.last_name }} {{ rdv.patient.first_name }}</td>
+                <td>{{ rdv.duration_minutes }} min</td>
+                <td><span class="badge badge-{{ rdv.status }}">{{ rdv.get_status_display }}</span></td>
+                <td><a href="{{ rdv.get_absolute_url }}">Détails</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Aucun rendez-vous enregistré.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

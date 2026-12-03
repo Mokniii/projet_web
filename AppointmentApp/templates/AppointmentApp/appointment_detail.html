@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Rendez-vous #{{ rdv.id }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Détails du Rendez-vous #{{ rdv.id }}</h1>
+    <p><strong>Médecin :</strong> Dr. {{ rdv.doctor.last_name }} {{ rdv.doctor.first_name }}</p>
+    <p><strong>Patient :</strong> {{ rdv.patient.last_name }} {{ rdv.patient.first_name }}</p>
+    <p><strong>Date :</strong> {{ rdv.appointment_date|date:"d/m/Y H:i" }}</p>
+    <p><strong>Durée :</strong> {{ rdv.duration_minutes }} min</p>
+    <p><strong>Statut :</strong> <span class="badge badge-{{ rdv.status }}">{{ rdv.get_status_display }}</span></p>
+    <p><strong>Motif :</strong> {{ rdv.reason }}</p>
+    <p>
+        <strong>Ordonnance :</strong>
+        {% if rdv.prescription %}
+            <a class="btn btn-primary" href="{{ rdv.prescription.url }}" target="_blank">Télécharger l'ordonnance (PDF)</a>
+        {% else %}
+            Aucune ordonnance
+        {% endif %}
+    </p>
+    <p><strong>Créé le :</strong> {{ rdv.created_at|date:"d/m/Y H:i" }}</p>
+    <p><strong>Modifié le :</strong> {{ rdv.updated_at|date:"d/m/Y H:i" }}</p>
+
+    <p>
+        <a href="{% url 'appointment_list' %}">&laquo; Retour à la liste des rendez-vous</a>
+    </p>
+</div>
+{% endblock %}

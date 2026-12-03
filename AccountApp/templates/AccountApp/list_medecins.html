@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des Médecins{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Liste des Médecins</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Nom d'utilisateur</th>
+                <th>Nom &amp; Prénom</th>
+                <th>N° Ordre</th>
+                <th>Téléphone</th>
+                <th>Spécialités</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in doctors %}
+            <tr>
+                <td>{{ doctor.username }}</td>
+                <td>Dr. {{ doctor.last_name }} {{ doctor.first_name }}</td>
+                <td>{{ doctor.license_number }}</td>
+                <td>{{ doctor.phone }}</td>
+                <td>
+                    {% for spe in doctor.specialties.all %}
+                        {{ spe.name }}{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        Aucune spécialité
+                    {% endfor %}
+                </td>
+                <td>
+                    <a class="btn" href="{{ doctor.get_absolute_url }}">Détails</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Aucun médecin disponible.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

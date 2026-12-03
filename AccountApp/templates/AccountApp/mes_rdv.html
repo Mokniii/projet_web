@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Rendez-vous de {{ patient.username }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem;">
+        <h1>Rendez-vous de {{ patient.username }}</h1>
+        <a class="btn btn-primary" href="{% url 'prendre_rdv' patient.id %}">+ Prendre un rendez-vous</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Médecin</th>
+                <th>Durée</th>
+                <th>Statut</th>
+                <th>Détails</th>
+                <th>Modifier</th>
+                <th>Annuler</th>
+                <th>Supprimer</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rdv in appointments %}
+            <tr>
+                <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+                <td>{{ rdv.doctor.username }} (Dr. {{ rdv.doctor.last_name }})</td>
+                <td>{{ rdv.duration_minutes }} min</td>
+                <td><span class="badge badge-{{ rdv.status }}">{{ rdv.get_status_display }}</span></td>
+                <td>
+                    <a href="{% url 'detail_rdv' patient.id rdv.id %}">Détails</a>
+                </td>
+                <td>
+                    {% if rdv.status == 'PENDING' %}
+                        <a href="{% url 'update_rdv' patient.id rdv.id %}">UpdateRdv</a>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="post" action="{% url 'cancel_rdv' patient.id rdv.id %}" style="margin:0;">
+                        {% csrf_token %}
+                        <button type="submit" {% if rdv.status == 'CANCELLED' %}disabled{% endif %}>Annuler</button>
+                    </form>
+                </td>
+                <td>
+                    <a href="{% url 'delete_rdv' patient.id rdv.id %}">Supprimer</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8">Aucun rendez-vous trouvé pour ce patient.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p><a href="{% url 'list_patients' %}">&laquo; Retour à la liste des patients</a></p>
+</div>
+{% endblock %}

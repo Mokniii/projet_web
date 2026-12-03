@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Modifier le rendez-vous{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Modifier le rendez-vous</h1>
+    <p><strong>Médecin :</strong> Dr. {{ object.doctor.last_name }} {{ object.doctor.first_name }}</p>
+    <p><strong>Patient :</strong> {{ object.patient.last_name }} {{ object.patient.first_name }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input class="btn btn-primary" type="submit" value="Enregistrer">
+        <a class="btn" href="{% url 'mes_rdv' object.patient_id %}">Annuler</a>
+    </form>
+</div>
+{% endblock %}

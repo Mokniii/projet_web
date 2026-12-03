@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Rendez-vous — {{ status_label }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Rendez-vous ({{ status_label }})</h1>
+
+    <div class="filter-links">
+        <a class="btn {% if status_slug == 'en-attente' %}btn-primary{% endif %}" href="{% url 'rdv_by_status' 'en-attente' %}">En attente</a>
+        <a class="btn {% if status_slug == 'confirme' %}btn-primary{% endif %}" href="{% url 'rdv_by_status' 'confirme' %}">Confirmé</a>
+        <a class="btn {% if status_slug == 'annule' %}btn-primary{% endif %}" href="{% url 'rdv_by_status' 'annule' %}">Annulé</a>
+        <a class="btn" href="{% url 'appointment_list' %}">Tous</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Médecin</th>
+                <th>Patient</th>
+                <th>Durée</th>
+                <th>Statut</th>
+                <th>Détails</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rdv in appointments %}
+            <tr>
+                <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+                <td>Dr. {{ rdv.doctor.last_name }} {{ rdv.doctor.first_name }}</td>
+                <td>{{ rdv.patient.last_name }} {{ rdv.patient.first_name }}</td>
+                <td>{{ rdv.duration_minutes }} min</td>
+                <td><span class="badge badge-{{ rdv.status }}">{{ rdv.get_status_display }}</span></td>
+                <td><a href="{{ rdv.get_absolute_url }}">Détails</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Aucun rendez-vous avec le statut « {{ status_label }} ».</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

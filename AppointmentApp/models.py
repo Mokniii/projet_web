@@ -1,6 +1,7 @@
 from django.db import models
 from django.core.validators import FileExtensionValidator
 from django.core.exceptions import ValidationError
+from django.urls import reverse
 from django.utils import timezone
 
 
@@ -73,3 +74,6 @@ class Appointment(models.Model):
     def __str__(self):
         date_str = self.appointment_date.strftime('%d/%m/%Y %H:%M') if self.appointment_date else ''
         return f"{self.patient} avec Dr. {self.doctor.last_name} le {date_str}"
+
+    def get_absolute_url(self):
+        return reverse('appointment_detail', args=[str(self.id)])
